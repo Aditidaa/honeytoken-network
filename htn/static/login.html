@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Honeytoken Network</title>
+<link rel="stylesheet" href="/static/app.css">
+</head><body>
+<div class="login-page">
+  <aside class="login-side">
+    <div>
+      <a class="brand" href="#" style="padding:0"><span class="brand-mark">H</span><span><b>HONEYTOKEN</b><small>NETWORK · LEAK LAB</small></span></a>
+      <h1>Every copy is different. <em>Every leak has an owner.</em></h1>
+      <p class="lead">One confidential document goes out. Each recipient gets their own wording. If a piece leaks, the words say whose copy it was — and the document then mutates so the next leak is traceable too.</p>
+      <div class="copydemo" style="max-width:480px">
+        <div class="tiny">LIVE EXAMPLE · SAME SENTENCE, THREE RECIPIENTS</div>
+        <div class="chips" id="cdChips"></div><div class="sentence" id="cdText" style="min-height:70px"></div><div class="code" id="cdCode"></div>
+      </div>
+    </div>
+    <small class="mut">Ramdeobaba University · Dept. of CSE · Self-Mutating Honeytoken Network</small>
+  </aside>
+  <main class="login-wrap"><div class="login-box">
+    <div class="tabs" role="tablist"><button role="tab" id="tabIn" aria-selected="true">Sign in</button><button role="tab" id="tabUp" aria-selected="false">Create account</button></div>
+    <form id="fIn" novalidate>
+      <div class="eyebrow">Authorized access</div><h2>Investigator console</h2><p class="sub">Sign in with your username or email.</p>
+      <div class="field"><label for="inUser">Username or email</label><input id="inUser" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="inPw">Password</label><input id="inPw" type="password" autocomplete="current-password" required><button type="button" class="eye" data-t="inPw">Show</button></div>
+      <p class="msg" id="msgIn" role="alert" hidden></p>
+      <button class="btn go" type="submit">Sign in to the lab</button>
+      <p class="swap">New here? <a id="toUp">Create an account</a></p>
+    </form>
+    <form id="fUp" novalidate hidden>
+      <div class="eyebrow">Takes under a minute</div><h2>Create your account</h2><p class="sub">Then press “Guided demo” to see everything work.</p>
+      <div class="field"><label for="upUser">Username</label><input id="upUser" autocomplete="username" maxlength="30"><p class="hint" id="hUser">3–30 letters, numbers, dots, dashes or underscores.</p></div>
+      <div class="field"><label for="upEmail">Email</label><input id="upEmail" type="email" autocomplete="email"><p class="hint" id="hEmail"></p></div>
+      <div class="field"><label for="upPw">Password</label><input id="upPw" type="password" autocomplete="new-password"><button type="button" class="eye" data-t="upPw">Show</button><div class="meter"><i id="bar"></i></div><p class="hint" id="hPw">At least 8 characters.</p></div>
+      <div class="field"><label for="upPw2">Confirm password</label><input id="upPw2" type="password" autocomplete="new-password"><p class="hint" id="hPw2"></p></div>
+      <p class="msg" id="msgUp" role="alert" hidden></p>
+      <button class="btn go" type="submit">Create account</button>
+      <p class="swap">Already have an account? <a id="toIn">Sign in</a></p>
+    </form>
+  </div></main>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+/* animated example */
+const T=["Our ",["primary","main"]," goal is to ",["begin","start"]," hiring and ",["use","utilize"]," the new budget."],W=[["Asha",[0,0,0]],["Bilal",[1,0,1]],["Chen",[0,1,1]]];let ci=0;
+function cd(i){ci=i;const b=W[i][1];let k=0;$('cdText').innerHTML=T.map(p=>typeof p==='string'?p:`<span class="sw">${p[b[k++]]}</span>`).join('');$('cdCode').textContent='code · '+b.map(x=>x?'B':'A').join(' ');
+ document.querySelectorAll('#cdChips .chip').forEach((c,j)=>c.classList.toggle('on',j===i))}
+$('cdChips').innerHTML=W.map((w,i)=>`<button class="chip" data-i="${i}">${w[0]}</button>`).join('');
+let tm=setInterval(()=>cd((ci+1)%3),2800);$('cdChips').onclick=e=>{const b=e.target.closest('.chip');if(b){clearInterval(tm);cd(+b.dataset.i)}};cd(0);
+/* forms */
+function tab(up){$('fIn').hidden=up;$('fUp').hidden=!up;$('tabIn').setAttribute('aria-selected',!up);$('tabUp').setAttribute('aria-selected',up);location.hash=up?'signup':'';(up?$('upUser'):$('inUser')).focus()}
+$('tabIn').onclick=$('toIn').onclick=()=>tab(false);$('tabUp').onclick=$('toUp').onclick=()=>tab(true);if(location.hash==='#signup')tab(true);
+document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'});
+async function send(url,body,msg,btn){msg.hidden=true;btn.disabled=true;const old=btn.textContent;btn.textContent='Please wait…';
+ try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+  if(r.ok){location.href='/';return}msg.textContent=j.error||'Something went wrong. Try again.';msg.hidden=false;return j}
+ catch(e){msg.textContent='Could not reach the server. Is it still running?';msg.hidden=false}finally{btn.disabled=false;btn.textContent=old}}
+$('fIn').onsubmit=e=>{e.preventDefault();const u=$('inUser').value.trim(),p=$('inPw').value;if(!u||!p){$('msgIn').textContent='Enter your username or email and your password.';$('msgIn').hidden=false;return}send('/login',{username:u,password:p},$('msgIn'),e.target.querySelector('.go'))};
+function strength(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return s}
+$('upPw').oninput=()=>{const s=strength($('upPw').value);$('bar').style.width=['0%','25%','45%','65%','85%','100%'][s];$('bar').style.background=s<3?'var(--red)':s<4?'var(--accent)':'var(--green)';
+ $('hPw').textContent=$('upPw').value?['Too short','Weak','Fair','Good','Strong','Very strong'][s]:'At least 8 characters.';$('hPw').className='hint'+(s<2&&$('upPw').value?' bad':'')};
+$('upPw2').oninput=()=>{const bad=$('upPw2').value&&$('upPw2').value!==$('upPw').value;$('hPw2').textContent=bad?"Passwords don't match yet.":'';$('hPw2').className='hint'+(bad?' bad':'')};
+$('fUp').onsubmit=async e=>{e.preventDefault();const u=$('upUser').value.trim(),m=$('upEmail').value.trim(),p=$('upPw').value;if($('upPw2').value!==p){$('msgUp').textContent="Passwords don't match.";$('msgUp').hidden=false;return}
+ const j=await send('/signup',{username:u,email:m,password:p},$('msgUp'),e.target.querySelector('.go'));if(j&&j.field){const el={username:'upUser',email:'upEmail',password:'upPw'}[j.field];if(el)$(el).focus()}};
+</script></body></html>

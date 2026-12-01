@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honeytoken Network · Leak-tracing lab</title>
+<link rel="stylesheet" href="/static/app.css">
+</head><body>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">H</span><span><b>HONEYTOKEN</b><small>NETWORK · LEAK LAB</small></span></a>
+  <div class="side-label">Main workflow</div>
+  <nav id="nav">
+    <button class="nav-item on" data-v="overview"><span class="ico">⌂</span><span><b>Dashboard</b><small>Start here · big picture</small></span></button>
+    <button class="nav-item" data-v="protect"><span class="ico">＋</span><span><b>1 · Protect Document</b><small>Upload a document and issue copies</small></span></button>
+    <button class="nav-item" data-v="copies"><span class="ico">⇄</span><span><b>2 · Copies &amp; Honeytokens</b><small>Compare every recipient's copy</small></span></button>
+    <button class="nav-item" data-v="trace"><span class="ico">⌕</span><span><b>3 · Investigate Leak</b><small>Find who leaked it</small></span></button>
+    <button class="nav-item" data-v="incidents"><span class="ico">↻</span><span><b>4 · Self-Mutation</b><small>Re-key after a leak</small></span></button>
+  </nav>
+  <div class="side-label">Proof &amp; system</div>
+  <nav>
+    <button class="nav-item" data-v="tech"><span class="ico">◇</span><span><b>Technology &amp; Evidence</b><small>Technology, results, and limitations</small></span></button>
+    <button class="nav-item" data-v="audit"><span class="ico">≡</span><span><b>Audit Chain</b><small>Tamper-evident log</small></span></button>
+    <button class="nav-item" data-v="study"><span class="ico">◫</span><span><b>Human Study</b><small>Do copies read naturally?</small></span></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="system-status"><span class="status-dot off" id="dot"></span><div><b id="dotT">Connecting…</b><small>Protected workspace</small></div></div>
+    <button class="user-chip" id="logout" title="Sign out"><span class="avatar" id="av">A</span><span><b id="me">Investigator</b><small>Sign out</small></span></button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div><span class="crumb">HTN /</span><span id="crumb">Dashboard</span></div>
+    <div class="top-actions">
+      <span id="chain" class="pill" title="Hash-chained audit log">checking log…</span>
+      <label class="switch" title="Show or hide the plain-language hints"><input type="checkbox" id="explain" checked><s></s>Explain mode</label>
+      <button class="btn secondary small" id="feedBtn">Live activity <span class="pill" id="feedN" style="padding:0 7px">0</span></button>
+    </div>
+  </header>
+  <div class="mnav" id="mnav"></div>
+
+  <div class="page">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="view" data-v="overview">
+    <div class="hero-grid">
+      <div class="hero-panel">
+        <div class="eyebrow">Self-mutating honeytoken network</div>
+        <h1>One document goes out.<br><em>Every recipient holds a different copy.</em></h1>
+        <p>If any piece of it leaks — even retyped — the <span class="g" tabindex="0" data-tip="Small word choices that read the same, e.g. 'use' vs 'utilize'. The pattern of choices is unique to each recipient.">wording</span> says whose copy it was. Then the document <b style="color:var(--text)">changes itself</b> so the next leak is traceable too.</p>
+        <div class="row"><button class="btn" id="seed">Load sample business plan</button></div>
+      </div>
+      <div class="copydemo">
+        <div class="tiny">TRY IT · SAME SENTENCE, DIFFERENT COPIES</div>
+        <div class="chips" id="cdChips"></div>
+        <div class="sentence" id="cdText"></div>
+        <div class="code" id="cdCode"></div>
+        <p class="mut" style="font-size:12px;margin:10px 0 0">Click a recipient. Only the <span class="sw">violet words</span> change. Nobody notices — but the pattern is a fingerprint.</p>
+      </div>
+    </div>
+
+    <div class="kpis" id="stats"></div>
+
+    <div class="panel" id="caseJourneyPanel">
+      <div class="panel-h"><div><h2>Your case so far</h2><p>The five stages of protecting a document. Click any stage to jump there.</p></div></div>
+      <div class="journey" id="journey"></div>
+    </div>
+
+    <div class="section-title" id="howWorksTitle"><h2>How it works</h2><span>CLICK EACH STAGE</span></div>
+    <div class="pipeline" id="pipe"></div>
+    <div id="pipeDetail"></div>
+  </section>
+
+  <!-- ============ PROTECT ============ -->
+  <section class="view" data-v="protect" hidden>
+    <div class="page-head"><div class="eyebrow">Step 1 of 4</div><h1>Protect a document</h1><p>Add the confidential text. The system scans it for places where two wordings mean the same thing — these become <span class="g" tabindex="0" data-tip="A position in the text with 2–4 interchangeable wordings. Each recipient gets a different choice at each slot.">slots</span>.</p></div>
+    <div class="grid2" style="grid-template-columns:1fr">
+      <div class="panel">
+        <h2>Add a document</h2>
+        <div class="explain"><span><b>What happens:</b> nothing is sent yet. We only look for swappable words. You can use the sample, paste text, or upload .txt / .docx / .pdf. Put <code>[[HT:codename]]</code> where you want fake facts planted.</span></div>
+        <div class="row" style="margin-bottom:10px"><input id="dname" placeholder="Document name"><input type="file" id="dfile" accept=".txt,.md,.docx,.pdf"></div>
+        <textarea id="dtext" rows="6" placeholder="Paste text here… Optional honeytoken markers: [[HT:codename]] [[HT:name]] [[HT:email]] [[HT:url]] [[HT:figure=4.2]]"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn" id="addDoc">Find fingerprint slots</button><button class="btn secondary" id="useSample">Use sample business plan</button><span id="dinfo" class="mut"></span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><div><h2>Slot map</h2><p id="slotInfo">Highlighted words are slots. Click one to see its alternatives.</p></div><select id="docSel" style="width:auto;min-width:220px"></select></div>
+      <div class="paper" id="slotView"></div>
+      <div class="slotinfo" id="slotPick"><span class="mut">👆 Click any violet word above.</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><div><h2>Recipients</h2><p>People who will each get their own copy.</p></div>
+        <div class="row"><input id="rname" placeholder="Name" style="width:150px"><input id="remail" placeholder="Email" style="width:190px"><button class="btn secondary" id="addRec">Add</button><button class="btn" id="distribute">Issue unique copies →</button></div></div>
+      <div id="rcount" class="mut">No recipients yet.</div>
+    </div>
+  </section>
+
+  <!-- ============ COPIES ============ -->
+  <section class="view" data-v="copies" hidden>
+    <div class="page-head"><div class="eyebrow">Step 2 of 4</div><h1>Copies &amp; honeytokens</h1><p>Every recipient now holds a unique copy. Below is each person's <span class="g" tabindex="0" data-tip="A picture of that recipient's pattern of word choices. Different pattern = different recipient.">fingerprint</span>, and what makes any two copies different.</p></div>
+    <div class="panel"><div class="panel-h"><div><h2>Issued copies</h2><p id="copiesSub">One card per recipient.</p></div></div><div class="rgrid" id="rgrid"></div></div>
+    <div class="panel">
+      <div class="panel-h"><div><h2>Compare two copies</h2><p id="cmpInfo">Pick two recipients and see exactly where their wording differs.</p></div>
+        <div class="row"><select id="cmpA"></select><span class="mut">vs</span><select id="cmpB"></select><button class="btn" id="cmpGo">Compare</button></div></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>wording differs</span><span><i style="background:var(--panel3);border:1px solid var(--line2)"></i>identical</span></div>
+      <div class="cmp"><div><h4 id="cmpAh">Copy A</h4><div class="paper" id="cmpAv"></div></div><div><h4 id="cmpBh">Copy B</h4><div class="paper" id="cmpBv"></div></div></div>
+    </div>
+    <div class="panel honeytoken-panel">
+      <details class="optional-evidence">
+        <summary><span><b>View honeytoken evidence</b><small>Optional recipient-specific planted values and canary links</small></span></summary>
+        <div class="panel-h"><div><h2>Honeytokens — the second, independent trail</h2><p>Recipient-specific planted values and canary links can provide an additional signal during leak investigation.</p></div></div>
+        <div class="explain"><span><b>Demo:</b> use <i>Trigger canary</i> to simulate a reader opening a canary link. The event is recorded in Live activity and the Audit Chain. A click shows that the link was accessed; it does not by itself prove who leaked the document.</span></div>
+        <div class="table-wrap"><table id="httable"></table></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ TRACE ============ -->
+  <section class="view" data-v="trace" hidden>
+    <div class="page-head"><div class="eyebrow">Step 3 of 4</div><h1>Investigate a leak</h1><p>Paste leaked text, or <b>simulate</b> a leak by one recipient and watch the system find them.</p></div>
+    <div class="grid2 wl">
+      <div class="panel" id="leakPanel">
+        <h2>Leaked text</h2>
+        <div class="explain"><span>The suspect line-up updates <b>as you type</b>. Nothing is saved as an incident until you press <i>Record incident</i>.</span></div>
+        <textarea id="leak" rows="9" placeholder="Paste the leaked text here…"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn" id="record">Record incident</button>
+          <span id="readable" class="mut"></span></div>
+      </div>
+      <div class="panel" id="simPanel" style="border-color:rgba(79,179,169,.4)">
+        <h2>🎭 Simulate a leak</h2>
+        <p class="mut" style="margin:4px 0 14px">Pick someone to play the leaker. The system must catch them <b>without being told</b> who it is.</p>
+        <label class="f">Leaker<select id="simWho"></select></label>
+        <label class="f">Excerpt size: <output id="simNo">12 sentences</output><input type="range" id="simN" min="2" max="35" value="12"></label>
+        <label class="f">Disguise<select id="simMode"><option value="retype">Retyped — lower-case, no punctuation</option><option value="ocr_noise">Screenshot-style character errors</option><option value="plain">Plain copy-paste</option></select></label>
+        <button class="btn teal" id="simGo">Leak it →</button>
+      </div>
+    </div>
+    <div id="result"><div class="panel"><div class="empty">The result appears here. Paste text above or run a simulation.</div></div></div>
+  </section>
+
+  <!-- ============ INCIDENTS ============ -->
+  <section class="view" data-v="incidents" hidden>
+    <div class="page-head"><div class="eyebrow">Step 4 of 4</div><h1>Self-mutation</h1><p>After a leak is traced, the document <b>rewrites its own fingerprint</b>. The leaker's exposed slots are re-keyed so they can't reuse them, and slots attackers keep normalising are retired.</p></div>
+    <div class="panel"><div class="panel-h"><div><h2>Incidents</h2><p>Every traced leak. Open the evidence report, or mutate the document.</p></div></div><div class="table-wrap"><table id="itable"></table></div></div>
+    <div class="panel" id="mutPanel" hidden>
+      <h2>What just changed</h2>
+      <div class="timeline" id="mutTimeline"></div>
+      <!-- Detailed slot grid and legend removed for a cleaner presentation view. -->
+      <div id="mutOut" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- ============ TECHNOLOGY ============ -->
+  <section class="view" data-v="tech" hidden>
+    <div class="page-head"><h1>Technology &amp; evidence</h1><p>What is new, how it works, and the measured results behind each claim in the draft patent.</p></div>
+    <div class="section-title"><h2>What is novel</h2><span>EACH LINKS TO A LIVE SCREEN</span></div>
+    <div class="cards3" id="novel"></div>
+    <div class="grid2" style="grid-template-columns:1fr;margin-top:20px">
+      <div class="panel"><h2>Measured results <small class="mut" style="font-weight:400">(50 recipients, 150 trials per point)</small></h2>
+        <div class="row" id="chartTabs" style="margin-bottom:6px"></div>
+        <svg class="chart" id="chart" viewBox="0 0 520 250" role="img" aria-label="Experiment results chart"></svg>
+        <p class="mut" id="chartNote" style="font-size:12px;margin:4px 0 0"></p></div>
+    </div>
+
+    <div class="panel" id="claimsPanel"><h2>Claims → where you can see them</h2><div class="table-wrap"><table id="claims"></table></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>What is different from prior art</h2>
+        <ul class="lim" id="prior"></ul>
+        <p class="mut" style="font-size:12px">From the repository's own first-pass search (two web searches, not a professional search). Have an IP attorney run a formal search before filing.</p></div>
+      <div class="panel"><h2>Honest limits</h2>
+        <ul class="lim" id="limits"></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ AUDIT ============ -->
+  <section class="view" data-v="audit" hidden>
+    <div class="page-head"><div class="eyebrow">System</div><h1>Audit chain</h1><p>Every action is a block. Each block contains the fingerprint of the one before it, so <b>editing history breaks the chain</b> and is detected immediately.</p></div>
+    <div class="panel">
+      <div class="panel-h"><div><h2 id="chainTitle">Verifying…</h2><p id="chainSub"></p></div><button class="btn" id="verify">Verify chain now</button></div>
+      <div class="chain" id="chainView"></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDY ============ -->
+  <section class="view" data-v="study" hidden>
+    <div class="page-head"><div class="eyebrow">Evaluation</div><h1>Human reading study</h1><p>Do the different copies read equally naturally? Ask at least 20 people to read pairs of passages and answer three quick questions.</p></div>
+    <div class="grid2">
+      <div class="panel"><h2>Collect responses</h2><div class="explain"><span>Share the participant link on the same network. Each person sees 5 pairs. No login needed.</span></div>
+        <p><a class="btn" href="/study" target="_blank" rel="noopener">Open participant page ↗</a></p><p class="mono" id="studyUrl"></p></div>
+      <div class="panel"><div class="panel-h"><h2>Results so far</h2><button class="btn secondary small" id="studyRefresh">Refresh</button></div><div id="studyOut" class="empty">No responses yet.</div></div>
+    </div>
+  </section>
+
+  </div>
+  <footer>Honeytoken Network · keyed, collusion-resistant, self-mutating leak attribution · Output is probabilistic technical evidence, not proof of guilt.</footer>
+</main>
+</div>
+
+<aside class="feed" id="feed" aria-label="Live activity"><h2>Live activity <button class="btn ghost small" id="feedX">Close</button></h2><ul id="feedList"></ul></aside>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body></html>

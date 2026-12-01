@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading study · Honeytoken Network</title>
+<link rel="stylesheet" href="/static/app.css"></head>
+<body><div class="wrap">
+<a class="brand" href="#" style="padding:0 0 18px"><span class="brand-mark">H</span><span><b>HONEYTOKEN</b><small>READING STUDY</small></span></a>
+<h1 style="font-size:26px;margin-bottom:6px">Which version reads better?</h1>
+<p class="mut" id="intro">You will see two versions of the same short passage, five rounds in total. Read both, then answer three quick questions. About three minutes. There are no wrong answers.</p>
+<div class="progress" style="margin:14px 0 18px"><i id="pbar" style="width:0"></i></div>
+<div id="start" class="panel"><label class="f">Your name or initials (optional)<input id="who" maxlength="60"></label><button class="btn" id="go">Start →</button></div>
+<div id="round" hidden>
+  <p class="mut" id="count"></p>
+  <div class="grid2"><div><h4 class="mut">Passage 1</h4><div class="pp" id="p1"></div></div><div><h4 class="mut">Passage 2</h4><div class="pp" id="p2"></div></div></div>
+  <div class="panel opts" style="margin-top:18px">
+    <p><b>1. Which reads more naturally?</b><br>
+      <label class="o"><input type="radio" name="nat" value="1">Passage 1</label><label class="o"><input type="radio" name="nat" value="2">Passage 2</label><label class="o"><input type="radio" name="nat" value="same">No difference</label></p>
+    <p><label class="o"><input type="checkbox" id="mean"><b>2.</b>&nbsp;The two passages differ in meaning</label></p>
+    <label class="f"><span>3. Any word that felt odd? (optional)</span><input id="odd" maxlength="300"></label>
+    <div class="row"><button class="btn" id="next">Submit →</button><span id="err" style="color:var(--red)"></span></div>
+  </div>
+</div>
+<div id="done" class="panel" hidden><h2>Thank you 🙏</h2><p>Your answers have been recorded. You can close this page.</p></div>
+</div>
+<script>
+let item=null,n=0;const T=5,$=i=>document.getElementById(i);
+async function load(){const r=await fetch('/api/study/item');const j=await r.json();if(!r.ok){alert(j.error);return}
+ item=j;n++;$('count').textContent='Round '+n+' of '+T;$('pbar').style.width=((n-1)/T*100)+'%';$('p1').textContent=j.passage_1;$('p2').textContent=j.passage_2;
+ document.querySelectorAll('[name=nat]').forEach(x=>x.checked=false);$('mean').checked=false;$('odd').value='';$('err').textContent=''}
+$('go').onclick=async()=>{$('start').hidden=true;$('round').hidden=false;await load()};
+$('next').onclick=async()=>{const nat=(document.querySelector('[name=nat]:checked')||{}).value;if(!nat){$('err').textContent='Choose an option first.';return}
+ const r=await fetch('/api/study/answer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({participant:$('who').value,doc_id:item.doc_id,copy_a:item.copy_a,copy_b:item.copy_b,first_shown:item.first_shown,natural:nat,meaning_differs:$('mean').checked,odd_words:$('odd').value})});
+ if(!r.ok){$('err').textContent=(await r.json()).error;return}
+ if(n>=T){$('pbar').style.width='100%';$('round').hidden=true;$('done').hidden=false}else await load()};
+</script></body></html>

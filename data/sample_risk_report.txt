@@ -1,0 +1,19 @@
+CONFIDENTIAL - Operational Risk Review for [[HT:codename]]
+
+This review covers the second half of the programme. We are asking each reviewer to read it carefully before the steering meeting. The main aim is to explain where cost and risk could grow, and what the team can do about them.
+
+Our delivery plan depends on three vendors. Each vendor has signed a framework agreement, and we have agreed fixed prices for the first two phases. However, two of the vendors have asked to revise their delivery schedule. We expect to resolve this within six weeks. If we cannot, we will move part of the work to the third vendor.
+
+Quality and speed remain the two biggest pressures on the engineering group. The group has tested the new release process twice, and it has reduced the number of manual checks by nearly half. We have also added automated testing to every critical service. The results are encouraging, but we are not yet ready to remove the manual checks for the payment system.
+
+Customers and partners have given us useful feedback during the pilot. Several customers told us that the onboarding steps are too long. A few partners said that the reporting tools are difficult to use. We will simplify both areas before the public launch. The product team has already started this work, and it will present the new designs next month.
+
+On the financial side, the budget is stable but tight. The finance team has set aside a reserve of about eight percent for unexpected costs. We do not plan to spend this reserve unless a serious problem appears. Currency movements are a concern, because many of our contracts are priced in foreign currency. We have asked the treasury group to review the hedging options and report back within four weeks.
+
+Security and privacy are treated as top priorities. An external firm will audit our systems before launch, and we will fix every high-severity finding before we go live. Staff and contractors must complete the new training course by the end of the quarter. We are also reviewing who has access to customer data, and we will remove any access that is no longer needed.
+
+Hiring is the risk that worries us most. The market for experienced engineers, analysts, and designers is competitive, and several offers have been declined. We have improved the salary bands, and we are expanding the referral programme. Recruiters say that candidates prefer flexible schedules, so we will offer remote options for most roles. We cannot guarantee the schedule if the senior roles remain open past June.
+
+Regulatory change is the other major uncertainty. Legal and compliance teams are watching three proposals that could affect how we store customer records. We do not expect the rules to change this year, but we will prepare a response plan anyway. The plan will describe the technical and operational steps we would need to take. We will share it with the board once it is complete.
+
+Overall, we are confident that the programme can meet its goals. The risks are real, yet each one has an owner and a clear response. We will review this report again in two months, and we will update the steering group if anything important changes. Please keep it confidential and do not forward it outside the company.
